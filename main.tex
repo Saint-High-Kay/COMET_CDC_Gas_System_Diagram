@@ -1,0 +1,231 @@
+\documentclass[border=0.2cm,multi=page]{standalone}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{newtxtext,newtxmath}
+\usepackage[siunitx]{circuitikz}
+\usetikzlibrary{arrows,
+                positioning,
+                patterns,
+                decorations.pathmorphing,
+                calc,
+                intersections, 
+                shapes.geometric,
+                shapes.misc,
+                backgrounds,
+                circuits,
+                circuits.pid.ISO14617}
+
+\tikzstyle{block} = [draw, rectangle, inner sep=6pt]
+\tikzstyle{joint} = [draw, circle,minimum size=1em]
+
+\usepackage{chemplants}
+\makeatletter
+\tikzset{lw tank/.pic=%
+	{%
+	\draw [scale=\chp@UnitScale]
+		(-1,-0.915) to [out=270, in=270]
+		(1,-0.915) --
+		(1,0.915) to [out=90, in=90]
+		(-1,0.915) -- cycle;
+        \draw [thin,scale=\chp@UnitScale]
+            (-1,-0.7) to [out=270,in=180]
+            (-0.7,-0.9) -- (0.7,-0.9);
+	\begin{scope} [scale=\chp@UnitScale]
+		\coordinate (-anchor) at (0,0);
+		\coordinate (-left) at (-1,0);
+		\coordinate (-bottom left) at (-1,-0.915);
+		\coordinate (-bottom) at (0,-1.5);
+		\coordinate (-bottom right) at (1,-0.915);
+		\coordinate (-right) at (1,0);
+		\coordinate (-top right) at (1,0.915);
+		\coordinate (-top) at (0,1.5);
+		\coordinate (-top left) at (-1,0.915);
+            \coordinate (-left in) at (-0.4,-1.2);
+            \coordinate (-right in) at (0.4,-1.2);
+            \coordinate (-left out) at ($(-left)!0.33!(-right)$);
+            \coordinate (-right out) at ($(-right)!0.33!(-left)$);
+	\end{scope}
+	}%
+}
+\tikzset{empty bubler/.pic=%
+	{%
+	\draw [scale=\chp@UnitScale]
+		(-1,-0.915) to [out=270, in=270]
+		(1,-0.915) --
+		(1,0.915) to [out=90, in=90]
+		(-1,0.915) -- cycle;
+	\begin{scope} [scale=\chp@UnitScale]
+		\coordinate (-anchor) at (0,0);
+		\coordinate (-left) at (-1,0);
+		\coordinate (-bottom left) at (-1,-0.915);
+		\coordinate (-bottom) at (0,-1.5);
+		\coordinate (-bottom right) at (1,-0.915);
+		\coordinate (-right) at (1,0);
+		\coordinate (-top right) at (1,0.915);
+		\coordinate (-top) at (0,1.5);
+		\coordinate (-top left) at (-1,0.915);
+            \coordinate (-left in) at (-0.4,-1.2);
+            \coordinate (-right in) at (0.4,-1.2);
+            \coordinate (-left out) at ($(-left)!0.33!(-right)$);
+            \coordinate (-right out) at ($(-right)!0.33!(-left)$);
+	\end{scope}
+	}%
+}
+\tikzset{He cylinder/.pic=%
+	{%
+        \draw [chpunitstyle]
+            (-0.33,0) --
+            (0.33,0) --
+            (0.33,3.7) to [out=90, in=0]
+            (0,4) to [out=180, in=90]
+            (-0.33,3.7) -- cycle;
+	\filldraw [color=black, fill=white, chpunitstyle]
+		(-1,-3.5) --
+		(1,-3.5) --
+		(1,2.4) to [out=90, in=0]
+		(0,3.1) to [out=180, in=90]
+		(-1,2.4) -- cycle;
+	\begin{scope} [scale=\chp@UnitScale]
+		\coordinate (-anchor) at (0,0);
+		\coordinate (-left) at (-1,0);
+		\coordinate (-bottom left) at (-1,-3.5);
+		\coordinate (-bottom) at (0,-3.5);
+		\coordinate (-bottom right) at (1,-3.5);
+		\coordinate (-right) at (1,0);
+		\coordinate (-top right) at (1,2.4);
+		\coordinate (-top) at (0,4);
+		\coordinate (-top left) at (-1,2.4);
+	\end{scope}
+	}%
+}
+
+\tikzset{He cylinder short/.pic=%
+	{%
+        \draw [chpunitstyle]
+            (-0.33,0) --
+            (0.33,0) --
+            (0.33,3.2) to [out=90, in=0]
+            (0,3.5) to [out=180, in=90]
+            (-0.33,3.2) -- cycle;
+	\filldraw [color=black, fill=white, chpunitstyle]
+		(-1,-3) --
+		(1,-3) --
+		(1,1.9) to [out=90, in=0]
+		(0,2.6) to [out=180, in=90]
+		(-1,1.9) -- cycle;
+	\begin{scope} [scale=\chp@UnitScale]
+		\coordinate (-anchor) at (0,0);
+		\coordinate (-left) at (-1,0);
+		\coordinate (-bottom left) at (-1,-3);
+		\coordinate (-bottom) at (0,-3);
+		\coordinate (-bottom right) at (1,-3);
+		\coordinate (-right) at (1,0);
+		\coordinate (-top right) at (1,1.9);
+		\coordinate (-top) at (0,3.5);
+		\coordinate (-top left) at (-1,1.9);
+	\end{scope}
+	}%
+}
+
+\tikzset{isobutane cylinder/.pic=%
+	{%
+        \draw [chpunitstyle]
+            (-0.3,0) --
+            (0.3,0) --
+            (0.3,1.4) to [out=90, in=0]
+            (0,1.7) to [out=180, in=90]
+            (-0.3,1.4) -- cycle;
+	\filldraw [color=black, fill=white, chpunitstyle]
+		(-1,-0.8) --
+		(1,-0.8) --
+		(1,0.3) to [out=90, in=0]
+		(0,1.1) to [out=180, in=90]
+		(-1,0.3) -- cycle;
+	\begin{scope} [scale=\chp@UnitScale]
+		\coordinate (-anchor) at (0,0);
+		\coordinate (-left) at (-1,0);
+		\coordinate (-bottom left) at (-1,-0.8);
+		\coordinate (-bottom) at (0,-0.8);
+		\coordinate (-bottom right) at (1,-0.8);
+		\coordinate (-right) at (1,0);
+		\coordinate (-top right) at (1,0.3);
+		\coordinate (-top) at (0,1.7);
+		\coordinate (-top left) at (-1,0.3);
+	\end{scope}
+	}%
+}
+\tikzset{actuator own/.pic=%
+	{%
+	\draw [\chp@MainStreamThickness, scale=\chp@UnitScale]
+		(0,0) -- (0,0.2)
+		(0.1,0.2) arc (0:180:0.1) -- cycle;
+	\begin{scope} [scale=\chp@UnitScale]
+		\coordinate (-anchor) at (0,0);
+		\coordinate (-top) at (0,0.3);
+	\end{scope}
+	}%
+}
+\tikzset{dpg/.pic=%
+        {
+        \coordinate (dpg) at (0,0); 
+        \def\dis{0.3};
+        \draw[semithick] (dpg) circle[radius=\dis];
+        \draw[-Latex,thick] ($(dpg)-.4*1.414*(-\dis,\dis)$) -- ($(dpg)+.4*1.414*(-\dis,\dis)$);
+        \begin{scope}
+            \coordinate (-anchor) at (0,0);
+            \coordinate (-top) at ($(dpg)+(0,\dis)$);
+            \coordinate (-leg) at ($(dpg)-(0,\dis)$);
+            \coordinate (-left) at ($(dpg)-(\dis,0)$);
+            \coordinate (-right) at ($(dpg)+(\dis,0)$);
+            \coordinate (-left leg) at ($(dpg)-(0.3*\dis,0.97*\dis)$);
+            \coordinate (-right leg) at ($(dpg)-(-0.3*\dis,0.97*\dis)$);
+        \end{scope}
+        }
+}
+
+\tikzset{2302 ISO14617 graphic/.style={
+   circuit symbol lines,
+   circuit symbol size = width 2.5 height 2.5,
+   shape=generic circle ISO14617,
+   /pgf/generic circle ISO14617/before background={
+     \pgfpathmoveto{\pgfpoint{-0.6pt}{-0.8pt}}
+     \pgfpathlineto{\pgfpoint{0.9pt}{-0.4pt}}
+     \pgfusepathqstroke
+     \pgfpathmoveto{\pgfpoint{-0.6pt}{0.8pt}}
+     \pgfpathlineto{\pgfpoint{0.9pt}{0.4pt}}
+     \pgfusepathqstroke
+    },
+   transform shape,
+  }
+}
+\makeatother
+
+
+\begin{document}
+
+%%%%%%%% VERSION 1 (2025.04.07) %%%%%%%%
+%\input{inputs/version1}
+
+%%%%%%%% VERSION 2 (2025.05.07) %%%%%%%%%
+%\input{inputs/version2}
+
+%%%%%%%% VERSION 3 (2025.07.15) %%%%%%%%%
+%\input{inputs/version3}
+
+%%%%%%%% VERSION 4 (2025.11.21) %%%%%%%%%
+%\input{inputs/version4}
+%\input{inputs/version4-forCLFV}
+
+%%%%%%%% VERSION 5 (2026.07.03) at R&D Bld. %%%%%%%%%
+%\input{inputs/version5}
+
+%%%%%%%% VERSION 5.1 (2026.07.08) at R&D Bld. %%%%%%%%%
+\input{inputs/version5_1}
+
+%%%%%%%% VERSION FINAL (2026.05.10) %%%%%%%%
+%\input{inputs/final_version0}
+
+%%%%%%%%% CDC only %%%%%%%%%
+%\input{inputs/cdc}
+
+
+\end{document}
